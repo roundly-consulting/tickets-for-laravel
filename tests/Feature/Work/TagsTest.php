@@ -132,6 +132,28 @@ describe('tag admin', function (): void {
 });
 
 describe('ticket tags', function (): void {
+    /**
+     * A name whose slug outgrows the column's 80 characters (`щ` transliterates to several
+     * letters): the lookup cuts the slug the way the stored one is cut, so the name finds its tag.
+     */
+    it('finds a long-slug name again instead of creating a -2 tag', function (): void {
+        $name = str_repeat('щ', 64);
+        $first = tagTicket();
+        $second = tagTicket();
+
+        Tickets::for($first)->asSystem()->tags()->attach($name);
+        Tickets::for($second)->asSystem()->tags()->attach($name);
+        Tickets::tags()->findOrCreate($name);
+
+        $tag = TicketTag::withTrashed()->sole();
+
+        expect(mb_strlen($tag->slug))->toBeLessThanOrEqual(80)
+            ->and(tagSlugs($first))->toBe([$tag->slug])
+            ->and(tagSlugs($second))->toBe([$tag->slug])
+            ->and(Tickets::tags()->find($name)?->is($tag))->toBeTrue()
+            ->and(fn () => Tickets::tags()->create($name))->toThrow(InvalidTagException::class);
+    });
+
     it('attaches by name and model, creating unknown names, idempotently', function (): void {
         Event::fake([TicketTagged::class]);
         $ticket = tagTicket();

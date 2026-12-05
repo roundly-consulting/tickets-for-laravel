@@ -7,6 +7,7 @@ namespace RoundlyConsulting\Tickets\Support;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\App;
 use RoundlyConsulting\Sluggable\SlugManager;
+use RoundlyConsulting\Sluggable\Support\Slugger;
 use RoundlyConsulting\Tickets\Exceptions\InvalidTagException;
 use RoundlyConsulting\Tickets\Models\Ticket;
 use RoundlyConsulting\Tickets\Models\TicketTag;
@@ -43,11 +44,15 @@ final class TagInput
     }
 
     /**
-     * The slug a tag of this name has — what lookups by name compare.
+     * The slug a tag of this name has — what lookups by name compare. Built from the tag model's
+     * own slug definition, so it is cut where the stored slug is cut (80 characters): a name that
+     * transliterates long (64 × `щ`) would otherwise never match its tag again.
      */
     public static function slug(string $name): string
     {
-        return App::make(SlugManager::class)->slugify($name);
+        $definition = App::make(SlugManager::class)->model(TicketModels::tag())->options()->get('slug');
+
+        return Slugger::slugify($name, $definition->format, $definition->languageFor(null));
     }
 
     /**

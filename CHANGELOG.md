@@ -11,6 +11,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 - MySQL / MariaDB: every instant is now a `DATETIME` (new migration `0011_store_ticket_instants_as_datetime`; publish and run it). A `TIMESTAMP` ends on 2038-01-19, so a due date past it — set directly or from a category's `default_due_in` — failed to save. PostgreSQL and SQLite are unchanged.
 - A failing after-commit listener (e.g. a host listener on `TicketCreated`) no longer turns a committed write into an exception: the outermost action reports it with `report()` and returns its result, so a client retry no longer files a duplicate. Inside a host's own transaction the failure still reaches the host.
 - `POST /tickets/{ticket}/links` and `POST /tickets/{ticket}/merge` authorize the caller against their own ticket before resolving the other reference, so a caller without the ability gets 403 whether or not that reference exists (it answered 404 for a missing one).
+- A tag name whose slug outgrows 80 characters (a long name that transliterates to more letters, e.g. Cyrillic `щ`) is found again by name: the lookup now builds the slug from the tag model's own slug definition, cut where the stored slug is cut. Attaching such a name twice created `-2`, `-3` tags.
 
 ## 2.2.0 - 2026-11-14
 
