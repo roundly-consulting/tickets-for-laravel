@@ -12,6 +12,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 - A failing after-commit listener (e.g. a host listener on `TicketCreated`) no longer turns a committed write into an exception: the outermost action reports it with `report()` and returns its result, so a client retry no longer files a duplicate. Inside a host's own transaction the failure still reaches the host.
 - `POST /tickets/{ticket}/links` and `POST /tickets/{ticket}/merge` authorize the caller against their own ticket before resolving the other reference, so a caller without the ability gets 403 whether or not that reference exists (it answered 404 for a missing one).
 - A tag name whose slug outgrows 80 characters (a long name that transliterates to more letters, e.g. Cyrillic `щ`) is found again by name: the lookup now builds the slug from the tag model's own slug definition, cut where the stored slug is cut. Attaching such a name twice created `-2`, `-3` tags.
+- MySQL: the tag lookup by name under the `lock:tags` advisory row is a locking read. Under REPEATABLE READ a plain read saw the snapshot from before the wait on the lock, so two concurrent creates with the same new global tag could create the tag twice.
 
 ## 2.2.0 - 2026-11-14
 

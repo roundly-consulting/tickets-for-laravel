@@ -283,8 +283,10 @@ describe('advisory_locks', function (): void {
         Tickets::for($ticket)->asSystem()->tags()->attach('printer');
 
         // The name is unknown, so creating it takes the same advisory row again — re-entrant
-        // inside one transaction — and only then the ticket row.
-        expect(RecordsLocks::tables())->toBe(['ticket_sequences', 'ticket_sequences', 'tickets']);
+        // inside one transaction — and only then the ticket row. Each lookup by name under the
+        // advisory row is a locking read (`ticket_tags`): on MySQL a plain one would read the
+        // snapshot from before the wait and miss a tag the previous holder committed.
+        expect(RecordsLocks::tables())->toBe(['ticket_sequences', 'ticket_tags', 'ticket_sequences', 'ticket_tags', 'tickets']);
     })->skip(fn (): bool => ! RecordsLocks::available(), 'lock recording is a sqlite grammar');
 
     it('takes no advisory row for tags given as models', function (): void {

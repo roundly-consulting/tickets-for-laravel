@@ -136,6 +136,34 @@ describe('advisory_locks', function (): void {
             ->and($parentTag->slug)->toBe('printer');
     })->skip(fn (): bool => ! Racer::available(), 'needs a real engine and pcntl')->group('real-engine');
 
+    /**
+     * MySQL REPEATABLE READ: the racer's category read opens its snapshot before it waits on
+     * `lock:tags`, so a plain tag lookup after the wait still misses the parent's new tag — and a
+     * second global `printer` saves, its NULL project columns colliding with nothing in the
+     * unique index. The lookup under the lock is a locking read: it sees the committed tag.
+     */
+    it('reuses a global tag a concurrent create made while the racer waited on the tag lock', function (): void {
+        $user = User::query()->create(['name' => 'Ada']);
+        $category = Tickets::categories()->make('Hardware')->create();
+        $racer = new Racer;
+
+        $parentTag = DB::transaction(function () use ($user, $racer, $category): TicketTag {
+            $ticket = Tickets::make()->subject('parent')->requester($user)->tags(['printer'])->asSystem()->create();
+
+            $racer->run(static fn (): string => Tickets::make()->subject('racer')
+                ->requester(User::on('racer')->findOrFail($user->id))
+                ->category($category->id)
+                ->tags(['printer'])
+                ->asSystem()
+                ->create()->tags()->pluck('ticket_tags.id')->implode(','))->waitUntilBlockedOrDone();
+
+            return $ticket->tags()->sole();
+        });
+
+        expect($racer->outcome())->toBe((string) $parentTag->getKey())
+            ->and(TicketTag::withTrashed()->pluck('slug')->all())->toBe(['printer']);
+    })->skip(fn (): bool => ! Racer::available(), 'needs a real engine and pcntl')->group('real-engine');
+
     it('lets only one of two crossing blocks links through', function (): void {
         $requester = User::query()->create(['name' => 'Ada']);
         $a = Tickets::make()->subject('a')->requester($requester)->asSystem()->create();

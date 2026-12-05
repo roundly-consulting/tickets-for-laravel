@@ -58,11 +58,16 @@ final class TagInput
     /**
      * The tag with this name in one scope (a project, or the global tags with null) — a
      * soft-deleted one included, because its slug stays taken: a name is a tag's for good.
+     *
+     * Called under the `lock:tags` advisory row, and a locking read: on MySQL's REPEATABLE READ
+     * a plain read would see the snapshot an earlier read of the transaction opened — before the
+     * wait on the lock — and miss a tag the lock's previous holder just committed.
      */
     public static function find(string $name, ?string $projectType, int|string|null $projectId): ?TicketTag
     {
         return self::inScope(TicketModels::tag()::withTrashed(), $projectType, $projectId)
             ->where('slug', self::slug($name))
+            ->lockForUpdate()
             ->first();
     }
 
