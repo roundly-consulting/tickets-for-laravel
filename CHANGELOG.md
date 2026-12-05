@@ -9,6 +9,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 ### Fixed
 
 - MySQL / MariaDB: every instant is now a `DATETIME` (new migration `0011_store_ticket_instants_as_datetime`; publish and run it). A `TIMESTAMP` ends on 2038-01-19, so a due date past it — set directly or from a category's `default_due_in` — failed to save. PostgreSQL and SQLite are unchanged.
+- A failing after-commit listener (e.g. a host listener on `TicketCreated`) no longer turns a committed write into an exception: the outermost action reports it with `report()` and returns its result, so a client retry no longer files a duplicate. Inside a host's own transaction the failure still reaches the host.
 
 ## 2.2.0 - 2026-11-14
 
