@@ -4,6 +4,12 @@ All notable changes to `tickets-for-laravel` are documented in this file. The fo
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- MySQL / MariaDB: every instant is now a `DATETIME` (new migration `0011_store_ticket_instants_as_datetime`; publish and run it). A `TIMESTAMP` ends on 2038-01-19, so a due date past it — set directly or from a category's `default_due_in` — failed to save. PostgreSQL and SQLite are unchanged.
+
 ## 2.2.0 - 2026-11-14
 
 ### Added

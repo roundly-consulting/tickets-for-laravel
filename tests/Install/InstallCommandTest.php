@@ -33,7 +33,7 @@ it('publishes the config and every migration — each package\'s in its own orde
     $ours = array_values(array_filter($migrations, static fn (string $name): bool => str_contains($name, 'ticket')));
 
     expect(is_file(config_path('tickets.php')))->toBeTrue()
-        ->and($migrations)->toHaveCount(34)
+        ->and($migrations)->toHaveCount(35)
         ->and($migrations)->toContain('create_media_table.php', 'create_likes_table.php', 'create_reports_table.php', '0001_create_approvals_table.php',
             '0001_create_lifecycle_states_table.php', 'create_attributes_table.php', 'create_attribute_revisions_table.php',
             '0010_add_scope_to_approval_delegations_table.php', 'update_attribute_revisions_add_actor.php')
@@ -48,6 +48,7 @@ it('publishes the config and every migration — each package\'s in its own orde
             '0008_create_ticket_watchers_table.php',
             '0009_create_ticket_links_table.php',
             '0010_create_ticket_activities_table.php',
+            '0011_store_ticket_instants_as_datetime.php',
         ])
         ->and(array_search('add_meta_to_comments_table.php', $migrations, true))->toBeGreaterThan(array_search('create_comments_table.php', $migrations, true))
         ->and(array_search('0004_create_lifecycle_quota_locks_table.php', $migrations, true))->toBeGreaterThan(array_search('0001_create_lifecycle_states_table.php', $migrations, true));
