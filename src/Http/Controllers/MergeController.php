@@ -21,9 +21,11 @@ final class MergeController extends Controller
     {
         $viewer = $this->viewer($request);
         $source = $this->ticket($ticket);
-        $target = $this->ticket($request->target());
+        // The caller's own ticket first: resolving the target before would answer a caller
+        // without the ability 404 or 403 depending on whether the reference exists.
         $this->authorize($viewer, 'view', [$source]);
         $this->authorize($viewer, 'merge', [$source]);
+        $target = $this->ticket($request->target());
         $this->authorize($viewer, 'view', [$target]);
         $this->authorize($viewer, 'merge', [$target]);
 

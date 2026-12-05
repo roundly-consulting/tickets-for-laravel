@@ -37,9 +37,11 @@ final class LinkController extends Controller
     {
         $viewer = $this->viewer($request);
         $model = $this->ticket($ticket);
-        $other = $this->ticket($request->reference());
+        // The caller's own ticket first: resolving the other one before would answer a caller
+        // without the ability 404 or 403 depending on whether the reference exists.
         $this->authorize($viewer, 'view', [$model]);
         $this->authorize($viewer, 'link', [$model]);
+        $other = $this->ticket($request->reference());
         $this->authorize($viewer, 'view', [$other]);
         $this->authorize($viewer, 'link', [$other]);
 

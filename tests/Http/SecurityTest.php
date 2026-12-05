@@ -514,3 +514,44 @@ describe('untrusted record keys', function (): void {
         'text in a watcher path' => [fn ($test, $reference) => $test->deleteJson("/api/tickets/{$reference}/watchers/user:abc"), 422],
     ]);
 });
+
+/**
+ * Link and merge name a second ticket. The caller's own ticket is authorized first, so a requester
+ * without the ability learns nothing about which references exist: a missing and someone else's
+ * existing reference answer the same 403.
+ */
+describe('link_and_merge_never_reveal_other_references', function (): void {
+    it('answers a requester the same for a missing and an existing related reference', function (): void {
+        $requester = apiUser();
+        $own = apiTicket($requester);
+        $other = apiTicket(apiUser('Bob'));
+
+        $missing = $this->actingAs($requester)->postJson("/api/tickets/{$own->reference}/links", ['ticket' => 'TCK-999', 'type' => 'relates_to']);
+        $existing = $this->actingAs($requester)->postJson("/api/tickets/{$own->reference}/links", ['ticket' => $other->reference, 'type' => 'relates_to']);
+
+        $missing->assertForbidden();
+        $existing->assertForbidden();
+        expect($missing->json())->toBe($existing->json());
+    });
+
+    it('answers a requester the same for a missing and an existing merge target', function (): void {
+        $requester = apiUser();
+        $own = apiTicket($requester);
+        $other = apiTicket(apiUser('Bob'));
+
+        $missing = $this->actingAs($requester)->postJson("/api/tickets/{$own->reference}/merge", ['target' => 'TCK-999']);
+        $existing = $this->actingAs($requester)->postJson("/api/tickets/{$own->reference}/merge", ['target' => $other->reference]);
+
+        $missing->assertForbidden();
+        $existing->assertForbidden();
+        expect($missing->json())->toBe($existing->json());
+    });
+
+    it('still answers an agent a missing related reference or merge target with 404', function (): void {
+        $agent = apiAgent();
+        $ticket = apiTicket();
+
+        $this->actingAs($agent)->postJson("/api/tickets/{$ticket->reference}/links", ['ticket' => 'TCK-999', 'type' => 'relates_to'])->assertNotFound();
+        $this->actingAs($agent)->postJson("/api/tickets/{$ticket->reference}/merge", ['target' => 'TCK-999'])->assertNotFound();
+    });
+});
