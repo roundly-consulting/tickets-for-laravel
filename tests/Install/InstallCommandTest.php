@@ -33,9 +33,10 @@ it('publishes the config and every migration — each package\'s in its own orde
     $ours = array_values(array_filter($migrations, static fn (string $name): bool => str_contains($name, 'ticket')));
 
     expect(is_file(config_path('tickets.php')))->toBeTrue()
-        ->and($migrations)->toHaveCount(32)
+        ->and($migrations)->toHaveCount(34)
         ->and($migrations)->toContain('create_media_table.php', 'create_likes_table.php', 'create_reports_table.php', '0001_create_approvals_table.php',
-            '0001_create_lifecycle_states_table.php', 'create_attributes_table.php', 'create_attribute_revisions_table.php')
+            '0001_create_lifecycle_states_table.php', 'create_attributes_table.php', 'create_attribute_revisions_table.php',
+            '0010_add_scope_to_approval_delegations_table.php', 'update_attribute_revisions_add_actor.php')
         ->and($ours)->toBe([
             '0001_create_ticket_categories_table.php',
             '0002_create_ticket_sequences_table.php',
