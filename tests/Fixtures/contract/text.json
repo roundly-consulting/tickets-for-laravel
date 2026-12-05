@@ -1,0 +1,984 @@
+{
+    "enums": {
+        "en": {
+            "activity_type": {
+                "created": {
+                    "label": "Created",
+                    "color": "green",
+                    "visibility": "public"
+                },
+                "updated": {
+                    "label": "Updated",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "status_changed": {
+                    "label": "Status changed",
+                    "color": "purple",
+                    "visibility": "public"
+                },
+                "priority_changed": {
+                    "label": "Priority changed",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "category_changed": {
+                    "label": "Category changed",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "assigned": {
+                    "label": "Assigned",
+                    "color": "blue",
+                    "visibility": "public"
+                },
+                "unassigned": {
+                    "label": "Unassigned",
+                    "color": "blue",
+                    "visibility": "public"
+                },
+                "due_changed": {
+                    "label": "Due date changed",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "fields_changed": {
+                    "label": "Fields changed",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "tagged": {
+                    "label": "Tagged",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "untagged": {
+                    "label": "Untagged",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "linked": {
+                    "label": "Linked",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "unlinked": {
+                    "label": "Unlinked",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "merged": {
+                    "label": "Merged",
+                    "color": "purple",
+                    "visibility": "public"
+                },
+                "merged_from": {
+                    "label": "Merged in",
+                    "color": "purple",
+                    "visibility": "public"
+                },
+                "watcher_added": {
+                    "label": "Watcher added",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "watcher_removed": {
+                    "label": "Watcher removed",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "attachment_added": {
+                    "label": "Attachment added",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "attachment_removed": {
+                    "label": "Attachment removed",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "replied": {
+                    "label": "Replied",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "note_added": {
+                    "label": "Internal note",
+                    "color": "amber",
+                    "visibility": "internal"
+                },
+                "comment_edited": {
+                    "label": "Message edited",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "comment_deleted": {
+                    "label": "Message deleted",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "requester_changed": {
+                    "label": "Requester changed",
+                    "color": "blue",
+                    "visibility": "public"
+                },
+                "guest_access_revoked": {
+                    "label": "Guest access revoked",
+                    "color": "amber",
+                    "visibility": "internal"
+                },
+                "overdue": {
+                    "label": "Overdue",
+                    "color": "red",
+                    "visibility": "public"
+                },
+                "deleted": {
+                    "label": "Deleted",
+                    "color": "red",
+                    "visibility": "internal"
+                },
+                "restored": {
+                    "label": "Restored",
+                    "color": "green",
+                    "visibility": "internal"
+                }
+            },
+            "activity_visibility": {
+                "public": {
+                    "label": "Public",
+                    "color": "green"
+                },
+                "internal": {
+                    "label": "Internal",
+                    "color": "amber"
+                }
+            },
+            "author_role": {
+                "agent": {
+                    "label": "Agent",
+                    "color": "indigo"
+                },
+                "requester": {
+                    "label": "Requester",
+                    "color": "blue"
+                },
+                "participant": {
+                    "label": "Participant",
+                    "color": "sky"
+                },
+                "system": {
+                    "label": "System",
+                    "color": "gray"
+                }
+            },
+            "automation": {
+                "assigned": {
+                    "label": "Assigned",
+                    "color": "blue"
+                },
+                "requester_replied": {
+                    "label": "Requester replied",
+                    "color": "amber"
+                },
+                "requester_reopened": {
+                    "label": "Requester reopened",
+                    "color": "orange"
+                },
+                "auto_close": {
+                    "label": "Auto-close",
+                    "color": "gray"
+                },
+                "merged": {
+                    "label": "Merged",
+                    "color": "purple"
+                }
+            },
+            "field_type": {
+                "text": {
+                    "label": "Text",
+                    "color": "gray",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "textarea": {
+                    "label": "Long text",
+                    "color": "gray",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "email": {
+                    "label": "Email",
+                    "color": "sky",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "url": {
+                    "label": "URL",
+                    "color": "sky",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "number": {
+                    "label": "Number",
+                    "color": "indigo",
+                    "attribute_type": "integer",
+                    "has_options": false
+                },
+                "decimal": {
+                    "label": "Decimal",
+                    "color": "indigo",
+                    "attribute_type": "float",
+                    "has_options": false
+                },
+                "boolean": {
+                    "label": "Yes/No",
+                    "color": "green",
+                    "attribute_type": "boolean",
+                    "has_options": false
+                },
+                "date": {
+                    "label": "Date",
+                    "color": "amber",
+                    "attribute_type": "datetime",
+                    "has_options": false
+                },
+                "datetime": {
+                    "label": "Date and time",
+                    "color": "amber",
+                    "attribute_type": "datetime",
+                    "has_options": false
+                },
+                "select": {
+                    "label": "Choice",
+                    "color": "purple",
+                    "attribute_type": "string",
+                    "has_options": true
+                },
+                "multiselect": {
+                    "label": "Multiple choice",
+                    "color": "purple",
+                    "attribute_type": "array",
+                    "has_options": true
+                }
+            },
+            "link_type": {
+                "relates_to": {
+                    "label": "Relates to",
+                    "color": "gray",
+                    "inverse": "relates_to",
+                    "inverse_label": "Relates to",
+                    "symmetric": true,
+                    "acyclic": false
+                },
+                "duplicates": {
+                    "label": "Duplicates",
+                    "color": "purple",
+                    "inverse": "duplicated_by",
+                    "inverse_label": "Duplicated by",
+                    "symmetric": false,
+                    "acyclic": false
+                },
+                "blocks": {
+                    "label": "Blocks",
+                    "color": "red",
+                    "inverse": "blocked_by",
+                    "inverse_label": "Blocked by",
+                    "symmetric": false,
+                    "acyclic": true
+                },
+                "parent_of": {
+                    "label": "Parent of",
+                    "color": "blue",
+                    "inverse": "child_of",
+                    "inverse_label": "Child of",
+                    "symmetric": false,
+                    "acyclic": true
+                }
+            },
+            "notification_type": {
+                "created": {
+                    "label": "Ticket received",
+                    "color": "green",
+                    "reaches_requesters": true
+                },
+                "assigned": {
+                    "label": "Assigned",
+                    "color": "indigo",
+                    "reaches_requesters": false
+                },
+                "replied": {
+                    "label": "Reply",
+                    "color": "blue",
+                    "reaches_requesters": true
+                },
+                "requester_replied": {
+                    "label": "Requester reply",
+                    "color": "blue",
+                    "reaches_requesters": false
+                },
+                "note_added": {
+                    "label": "Internal note",
+                    "color": "amber",
+                    "reaches_requesters": false
+                },
+                "mentioned": {
+                    "label": "Mention",
+                    "color": "amber",
+                    "reaches_requesters": false
+                },
+                "status_changed": {
+                    "label": "Status change",
+                    "color": "purple",
+                    "reaches_requesters": true
+                },
+                "overdue": {
+                    "label": "Overdue",
+                    "color": "red",
+                    "reaches_requesters": false
+                },
+                "due_soon": {
+                    "label": "Due soon",
+                    "color": "red",
+                    "reaches_requesters": false
+                },
+                "merged": {
+                    "label": "Merged",
+                    "color": "purple",
+                    "reaches_requesters": true
+                }
+            },
+            "status_category": {
+                "open": {
+                    "label": "Open",
+                    "color": "blue"
+                },
+                "active": {
+                    "label": "Active",
+                    "color": "indigo"
+                },
+                "waiting": {
+                    "label": "Waiting",
+                    "color": "amber"
+                },
+                "resolved": {
+                    "label": "Resolved",
+                    "color": "green"
+                },
+                "closed": {
+                    "label": "Closed",
+                    "color": "gray"
+                }
+            },
+            "ticket_channel": {
+                "web": {
+                    "label": "Web",
+                    "color": "blue"
+                },
+                "email": {
+                    "label": "Email",
+                    "color": "amber"
+                },
+                "api": {
+                    "label": "API",
+                    "color": "gray"
+                },
+                "phone": {
+                    "label": "Phone",
+                    "color": "green"
+                },
+                "chat": {
+                    "label": "Chat",
+                    "color": "purple"
+                }
+            },
+            "ticket_priority": {
+                "low": {
+                    "label": "Low",
+                    "color": "gray",
+                    "weight": 10
+                },
+                "normal": {
+                    "label": "Normal",
+                    "color": "blue",
+                    "weight": 20
+                },
+                "high": {
+                    "label": "High",
+                    "color": "orange",
+                    "weight": 30
+                },
+                "urgent": {
+                    "label": "Urgent",
+                    "color": "red",
+                    "weight": 40
+                }
+            },
+            "ticket_status": {
+                "new": {
+                    "label": "New",
+                    "color": "sky",
+                    "category": "open"
+                },
+                "open": {
+                    "label": "Open",
+                    "color": "blue",
+                    "category": "open"
+                },
+                "in_progress": {
+                    "label": "In progress",
+                    "color": "indigo",
+                    "category": "active"
+                },
+                "pending": {
+                    "label": "Waiting on requester",
+                    "color": "amber",
+                    "category": "waiting"
+                },
+                "on_hold": {
+                    "label": "On hold",
+                    "color": "orange",
+                    "category": "waiting"
+                },
+                "resolved": {
+                    "label": "Resolved",
+                    "color": "green",
+                    "category": "resolved"
+                },
+                "closed": {
+                    "label": "Closed",
+                    "color": "gray",
+                    "category": "closed"
+                }
+            }
+        },
+        "sk": {
+            "activity_type": {
+                "created": {
+                    "label": "Vytvorený",
+                    "color": "green",
+                    "visibility": "public"
+                },
+                "updated": {
+                    "label": "Upravený",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "status_changed": {
+                    "label": "Zmena stavu",
+                    "color": "purple",
+                    "visibility": "public"
+                },
+                "priority_changed": {
+                    "label": "Zmena priority",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "category_changed": {
+                    "label": "Zmena kategórie",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "assigned": {
+                    "label": "Priradený",
+                    "color": "blue",
+                    "visibility": "public"
+                },
+                "unassigned": {
+                    "label": "Zrušené priradenie",
+                    "color": "blue",
+                    "visibility": "public"
+                },
+                "due_changed": {
+                    "label": "Zmena termínu",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "fields_changed": {
+                    "label": "Zmena polí",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "tagged": {
+                    "label": "Pridané štítky",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "untagged": {
+                    "label": "Odobraté štítky",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "linked": {
+                    "label": "Prepojený",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "unlinked": {
+                    "label": "Zrušené prepojenie",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "merged": {
+                    "label": "Zlúčený",
+                    "color": "purple",
+                    "visibility": "public"
+                },
+                "merged_from": {
+                    "label": "Pripojený tiket",
+                    "color": "purple",
+                    "visibility": "public"
+                },
+                "watcher_added": {
+                    "label": "Pridaný sledujúci",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "watcher_removed": {
+                    "label": "Odobratý sledujúci",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "attachment_added": {
+                    "label": "Pridaná príloha",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "attachment_removed": {
+                    "label": "Odobratá príloha",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "replied": {
+                    "label": "Odpoveď",
+                    "color": "gray",
+                    "visibility": "public"
+                },
+                "note_added": {
+                    "label": "Interná poznámka",
+                    "color": "amber",
+                    "visibility": "internal"
+                },
+                "comment_edited": {
+                    "label": "Upravená správa",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "comment_deleted": {
+                    "label": "Odstránená správa",
+                    "color": "gray",
+                    "visibility": "internal"
+                },
+                "requester_changed": {
+                    "label": "Zmena žiadateľa",
+                    "color": "blue",
+                    "visibility": "public"
+                },
+                "guest_access_revoked": {
+                    "label": "Zrušený prístup hosťa",
+                    "color": "amber",
+                    "visibility": "internal"
+                },
+                "overdue": {
+                    "label": "Po termíne",
+                    "color": "red",
+                    "visibility": "public"
+                },
+                "deleted": {
+                    "label": "Odstránený",
+                    "color": "red",
+                    "visibility": "internal"
+                },
+                "restored": {
+                    "label": "Obnovený",
+                    "color": "green",
+                    "visibility": "internal"
+                }
+            },
+            "activity_visibility": {
+                "public": {
+                    "label": "Verejné",
+                    "color": "green"
+                },
+                "internal": {
+                    "label": "Interné",
+                    "color": "amber"
+                }
+            },
+            "author_role": {
+                "agent": {
+                    "label": "Agent",
+                    "color": "indigo"
+                },
+                "requester": {
+                    "label": "Žiadateľ",
+                    "color": "blue"
+                },
+                "participant": {
+                    "label": "Účastník",
+                    "color": "sky"
+                },
+                "system": {
+                    "label": "Systém",
+                    "color": "gray"
+                }
+            },
+            "automation": {
+                "assigned": {
+                    "label": "Priradenie",
+                    "color": "blue"
+                },
+                "requester_replied": {
+                    "label": "Odpoveď žiadateľa",
+                    "color": "amber"
+                },
+                "requester_reopened": {
+                    "label": "Opätovné otvorenie žiadateľom",
+                    "color": "orange"
+                },
+                "auto_close": {
+                    "label": "Automatické uzavretie",
+                    "color": "gray"
+                },
+                "merged": {
+                    "label": "Zlúčenie",
+                    "color": "purple"
+                }
+            },
+            "field_type": {
+                "text": {
+                    "label": "Text",
+                    "color": "gray",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "textarea": {
+                    "label": "Dlhý text",
+                    "color": "gray",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "email": {
+                    "label": "E-mail",
+                    "color": "sky",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "url": {
+                    "label": "URL adresa",
+                    "color": "sky",
+                    "attribute_type": "string",
+                    "has_options": false
+                },
+                "number": {
+                    "label": "Celé číslo",
+                    "color": "indigo",
+                    "attribute_type": "integer",
+                    "has_options": false
+                },
+                "decimal": {
+                    "label": "Desatinné číslo",
+                    "color": "indigo",
+                    "attribute_type": "float",
+                    "has_options": false
+                },
+                "boolean": {
+                    "label": "Áno/Nie",
+                    "color": "green",
+                    "attribute_type": "boolean",
+                    "has_options": false
+                },
+                "date": {
+                    "label": "Dátum",
+                    "color": "amber",
+                    "attribute_type": "datetime",
+                    "has_options": false
+                },
+                "datetime": {
+                    "label": "Dátum a čas",
+                    "color": "amber",
+                    "attribute_type": "datetime",
+                    "has_options": false
+                },
+                "select": {
+                    "label": "Výber",
+                    "color": "purple",
+                    "attribute_type": "string",
+                    "has_options": true
+                },
+                "multiselect": {
+                    "label": "Viacnásobný výber",
+                    "color": "purple",
+                    "attribute_type": "array",
+                    "has_options": true
+                }
+            },
+            "link_type": {
+                "relates_to": {
+                    "label": "Súvisí s",
+                    "color": "gray",
+                    "inverse": "relates_to",
+                    "inverse_label": "Súvisí s",
+                    "symmetric": true,
+                    "acyclic": false
+                },
+                "duplicates": {
+                    "label": "Duplikuje",
+                    "color": "purple",
+                    "inverse": "duplicated_by",
+                    "inverse_label": "Duplikovaný tiketom",
+                    "symmetric": false,
+                    "acyclic": false
+                },
+                "blocks": {
+                    "label": "Blokuje",
+                    "color": "red",
+                    "inverse": "blocked_by",
+                    "inverse_label": "Blokovaný tiketom",
+                    "symmetric": false,
+                    "acyclic": true
+                },
+                "parent_of": {
+                    "label": "Nadradený k",
+                    "color": "blue",
+                    "inverse": "child_of",
+                    "inverse_label": "Podradený k",
+                    "symmetric": false,
+                    "acyclic": true
+                }
+            },
+            "notification_type": {
+                "created": {
+                    "label": "Prijatie tiketu",
+                    "color": "green",
+                    "reaches_requesters": true
+                },
+                "assigned": {
+                    "label": "Priradenie",
+                    "color": "indigo",
+                    "reaches_requesters": false
+                },
+                "replied": {
+                    "label": "Odpoveď",
+                    "color": "blue",
+                    "reaches_requesters": true
+                },
+                "requester_replied": {
+                    "label": "Odpoveď žiadateľa",
+                    "color": "blue",
+                    "reaches_requesters": false
+                },
+                "note_added": {
+                    "label": "Interná poznámka",
+                    "color": "amber",
+                    "reaches_requesters": false
+                },
+                "mentioned": {
+                    "label": "Zmienka",
+                    "color": "amber",
+                    "reaches_requesters": false
+                },
+                "status_changed": {
+                    "label": "Zmena stavu",
+                    "color": "purple",
+                    "reaches_requesters": true
+                },
+                "overdue": {
+                    "label": "Po termíne",
+                    "color": "red",
+                    "reaches_requesters": false
+                },
+                "due_soon": {
+                    "label": "Blíži sa termín",
+                    "color": "red",
+                    "reaches_requesters": false
+                },
+                "merged": {
+                    "label": "Zlúčenie",
+                    "color": "purple",
+                    "reaches_requesters": true
+                }
+            },
+            "status_category": {
+                "open": {
+                    "label": "Otvorené",
+                    "color": "blue"
+                },
+                "active": {
+                    "label": "Aktívne",
+                    "color": "indigo"
+                },
+                "waiting": {
+                    "label": "Čakajúce",
+                    "color": "amber"
+                },
+                "resolved": {
+                    "label": "Vyriešené",
+                    "color": "green"
+                },
+                "closed": {
+                    "label": "Uzavreté",
+                    "color": "gray"
+                }
+            },
+            "ticket_channel": {
+                "web": {
+                    "label": "Web",
+                    "color": "blue"
+                },
+                "email": {
+                    "label": "E-mail",
+                    "color": "amber"
+                },
+                "api": {
+                    "label": "API",
+                    "color": "gray"
+                },
+                "phone": {
+                    "label": "Telefón",
+                    "color": "green"
+                },
+                "chat": {
+                    "label": "Chat",
+                    "color": "purple"
+                }
+            },
+            "ticket_priority": {
+                "low": {
+                    "label": "Nízka",
+                    "color": "gray",
+                    "weight": 10
+                },
+                "normal": {
+                    "label": "Normálna",
+                    "color": "blue",
+                    "weight": 20
+                },
+                "high": {
+                    "label": "Vysoká",
+                    "color": "orange",
+                    "weight": 30
+                },
+                "urgent": {
+                    "label": "Urgentná",
+                    "color": "red",
+                    "weight": 40
+                }
+            },
+            "ticket_status": {
+                "new": {
+                    "label": "Nový",
+                    "color": "sky",
+                    "category": "open"
+                },
+                "open": {
+                    "label": "Otvorený",
+                    "color": "blue",
+                    "category": "open"
+                },
+                "in_progress": {
+                    "label": "Rieši sa",
+                    "color": "indigo",
+                    "category": "active"
+                },
+                "pending": {
+                    "label": "Čaká na žiadateľa",
+                    "color": "amber",
+                    "category": "waiting"
+                },
+                "on_hold": {
+                    "label": "Pozastavený",
+                    "color": "orange",
+                    "category": "waiting"
+                },
+                "resolved": {
+                    "label": "Vyriešený",
+                    "color": "green",
+                    "category": "resolved"
+                },
+                "closed": {
+                    "label": "Uzavretý",
+                    "color": "gray",
+                    "category": "closed"
+                }
+            }
+        }
+    },
+    "automations": {
+        "assigned": {
+            "sources": [
+                "open"
+            ],
+            "targets": [
+                "open",
+                "active"
+            ]
+        },
+        "requester_replied": {
+            "sources": [
+                "waiting"
+            ],
+            "targets": [
+                "open",
+                "active"
+            ]
+        },
+        "requester_reopened": {
+            "sources": [
+                "resolved"
+            ],
+            "targets": [
+                "open",
+                "active",
+                "waiting"
+            ]
+        },
+        "auto_close": {
+            "sources": [
+                "resolved"
+            ],
+            "targets": [
+                "closed"
+            ]
+        },
+        "merged": {
+            "sources": [
+                "open",
+                "active",
+                "waiting",
+                "resolved"
+            ],
+            "targets": [
+                "closed"
+            ]
+        }
+    },
+    "durations": {
+        "P7D": 604800,
+        "PT4H": 14400,
+        "P1M": 2419200,
+        "P1Y2M3DT4H5M6S": 34142706,
+        "P2W": 1209600,
+        "P0D": null,
+        "PT0S": null,
+        "P": null,
+        "PT": null,
+        "7 days": null,
+        "p7d": null,
+        "P1DT": null,
+        "PT1.5H": null,
+        "-P1D": null
+    },
+    "mail_escape": {
+        "plain": "plain",
+        "*bold* _x_": "\\*bold\\* \\_x\\_",
+        "[link](http://a)": "\\[link\\]\\(http://a\\)",
+        "# heading": "\\# heading",
+        "a\\b": "a\\\\b",
+        "`code` ~s~ |t| {x} !": "\\`code\\` \\~s\\~ \\|t\\| \\{x\\} \\!"
+    },
+    "mail_excerpt": {
+        "short": "Short reply.",
+        "long": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word...",
+        "markdown": "\\*\\*Fix\\*\\* \\[here\\]\\(x\\)"
+    }
+}

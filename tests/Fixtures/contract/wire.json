@@ -1,0 +1,2271 @@
+{
+    "references": [
+        {
+            "reference": "TCK-1",
+            "number": 1,
+            "sequence_scope": "global",
+            "status": "open",
+            "priority": "high",
+            "channel": "email",
+            "category": 2,
+            "requester": {
+                "type": "User",
+                "id": 1
+            },
+            "assignee": {
+                "type": "User",
+                "id": 2
+            },
+            "project": null,
+            "due_at": "2026-01-06T09:00:00+00:00",
+            "assigned_at": "2026-01-05T09:00:00+00:00",
+            "last_activity_at": "2026-01-05T09:00:00+00:00"
+        },
+        {
+            "reference": "TCK-2",
+            "number": 2,
+            "sequence_scope": "global",
+            "status": "new",
+            "priority": "normal",
+            "channel": "web",
+            "category": null,
+            "requester": {
+                "type": "ticket_guest",
+                "id": 1
+            },
+            "assignee": null,
+            "project": null,
+            "due_at": null,
+            "assigned_at": null,
+            "last_activity_at": "2026-01-05T09:05:00+00:00"
+        },
+        {
+            "reference": "SUP-1",
+            "number": 1,
+            "sequence_scope": "Project:1",
+            "status": "new",
+            "priority": "urgent",
+            "channel": "api",
+            "category": null,
+            "requester": {
+                "type": "User",
+                "id": 3
+            },
+            "assignee": null,
+            "project": {
+                "type": "Project",
+                "id": 1
+            },
+            "due_at": null,
+            "assigned_at": null,
+            "last_activity_at": "2026-01-05T09:05:00+00:00"
+        },
+        {
+            "reference": "SUP-2",
+            "number": 2,
+            "sequence_scope": "Project:1",
+            "status": "new",
+            "priority": "normal",
+            "channel": "api",
+            "category": null,
+            "requester": {
+                "type": "User",
+                "id": 3
+            },
+            "assignee": null,
+            "project": {
+                "type": "Project",
+                "id": 1
+            },
+            "due_at": null,
+            "assigned_at": null,
+            "last_activity_at": "2026-01-05T09:05:00+00:00"
+        }
+    ],
+    "errors": {
+        "missing_required": "The Serial number field is required.",
+        "not_editable": "The field [serial] can only be changed by an agent.",
+        "field_rule": "The Serial number field must be at least 3 characters.",
+        "unknown_field": "The field [nope] is not a field of this ticket.",
+        "select_option": "The selected Model is invalid.",
+        "subject": "The subject is required and may not be longer than 255 characters.",
+        "reply_closed": "Ticket [TCK-1] is closed and takes no more messages. Open a follow-up ticket instead.",
+        "unknown_transition": "The ticket lifecycle has no transition [teleport]. Use transition() with one of its own names.",
+        "hold_without_reason": "A reason is required.",
+        "link_cycle": "That blocks link would close a cycle.",
+        "link_self": "A ticket cannot be linked to itself.",
+        "merge_merged": "Ticket [SUP-2] was already merged."
+    },
+    "merge": {
+        "source": "SUP-2",
+        "target": "SUP-1",
+        "comments": 1,
+        "attachments": 0
+    },
+    "sweeps": [
+        {
+            "overdue": 0,
+            "dueSoon": 1
+        },
+        {
+            "overdue": 1,
+            "dueSoon": 0
+        }
+    ],
+    "tickets": {
+        "TCK-1": {
+            "status": "closed",
+            "priority": "high",
+            "assignee": {
+                "type": "User",
+                "id": 2
+            },
+            "due_at": "2026-01-06T09:00:00+00:00",
+            "first_responded_at": "2026-01-05T09:11:00+00:00",
+            "resolved_at": "2026-01-05T09:18:00+00:00",
+            "closed_at": "2026-01-05T09:19:00+00:00",
+            "last_activity_at": "2026-01-05T09:19:00+00:00",
+            "merged_into": null,
+            "guest_access_version": 1,
+            "due_soon_notified_at": null,
+            "overdue_notified_at": null,
+            "tags": [
+                "floor-3",
+                "printer"
+            ],
+            "watchers": [
+                {
+                    "watcher": {
+                        "type": "User",
+                        "id": 1
+                    },
+                    "auto": true
+                },
+                {
+                    "watcher": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "auto": true
+                }
+            ],
+            "fields": {
+                "serial": "SN-12345",
+                "model": "laserjet",
+                "urgent": true
+            },
+            "thread": [
+                {
+                    "body": "A technician is on the way.",
+                    "author": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "status": "approved",
+                    "meta": {
+                        "tickets": {
+                            "internal": false,
+                            "role": "agent",
+                            "channel": "api"
+                        }
+                    }
+                },
+                {
+                    "body": "Roller worn out, @Cy knows.",
+                    "author": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "status": "approved",
+                    "meta": {
+                        "tickets": {
+                            "internal": true,
+                            "role": "agent",
+                            "channel": "api"
+                        }
+                    }
+                },
+                {
+                    "body": "Still jammed.",
+                    "author": {
+                        "type": "User",
+                        "id": 1
+                    },
+                    "status": "approved",
+                    "meta": {
+                        "tickets": {
+                            "internal": false,
+                            "role": "requester",
+                            "channel": "api"
+                        }
+                    }
+                }
+            ],
+            "activity": [
+                {
+                    "type": "created",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "reference": "TCK-1",
+                        "channel": "email"
+                    },
+                    "occurred_at": "2026-01-05T09:00:00+00:00"
+                },
+                {
+                    "type": "tagged",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "added": [
+                            "printer",
+                            "floor-3"
+                        ],
+                        "removed": []
+                    },
+                    "occurred_at": "2026-01-05T09:00:00+00:00"
+                },
+                {
+                    "type": "assigned",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "to": {
+                            "type": "User",
+                            "id": 2
+                        }
+                    },
+                    "occurred_at": "2026-01-05T09:00:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": true,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "open",
+                        "from": "new",
+                        "to": "open",
+                        "automation": "assigned"
+                    },
+                    "occurred_at": "2026-01-05T09:00:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "start",
+                        "from": "open",
+                        "to": "in_progress"
+                    },
+                    "occurred_at": "2026-01-05T09:10:00+00:00"
+                },
+                {
+                    "type": "replied",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "comment": 1,
+                        "role": "agent"
+                    },
+                    "occurred_at": "2026-01-05T09:11:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "wait",
+                        "from": "in_progress",
+                        "to": "pending"
+                    },
+                    "occurred_at": "2026-01-05T09:11:00+00:00"
+                },
+                {
+                    "type": "note_added",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "comment": 2
+                    },
+                    "occurred_at": "2026-01-05T09:12:00+00:00"
+                },
+                {
+                    "type": "replied",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 1
+                    },
+                    "properties": {
+                        "comment": 3,
+                        "role": "requester"
+                    },
+                    "occurred_at": "2026-01-05T09:13:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": true,
+                    "actor": {
+                        "type": "User",
+                        "id": 1
+                    },
+                    "properties": {
+                        "transition": "resume",
+                        "from": "pending",
+                        "to": "open",
+                        "automation": "requester_replied"
+                    },
+                    "occurred_at": "2026-01-05T09:13:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "hold",
+                        "from": "open",
+                        "to": "on_hold"
+                    },
+                    "occurred_at": "2026-01-05T09:14:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "resume",
+                        "from": "on_hold",
+                        "to": "open"
+                    },
+                    "occurred_at": "2026-01-05T09:15:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "resolve",
+                        "from": "open",
+                        "to": "resolved"
+                    },
+                    "occurred_at": "2026-01-05T09:16:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 1
+                    },
+                    "properties": {
+                        "transition": "reopen",
+                        "from": "resolved",
+                        "to": "open"
+                    },
+                    "occurred_at": "2026-01-05T09:17:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "resolve",
+                        "from": "open",
+                        "to": "resolved"
+                    },
+                    "occurred_at": "2026-01-05T09:18:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 1
+                    },
+                    "properties": {
+                        "transition": "close",
+                        "from": "resolved",
+                        "to": "closed"
+                    },
+                    "occurred_at": "2026-01-05T09:19:00+00:00"
+                }
+            ]
+        },
+        "TCK-2": {
+            "status": "open",
+            "priority": "low",
+            "assignee": null,
+            "due_at": "2026-01-06T11:00:00+00:00",
+            "first_responded_at": null,
+            "resolved_at": null,
+            "closed_at": null,
+            "last_activity_at": "2026-01-05T09:20:00+00:00",
+            "merged_into": null,
+            "guest_access_version": 1,
+            "due_soon_notified_at": null,
+            "overdue_notified_at": null,
+            "tags": [
+                "login",
+                "urgent"
+            ],
+            "watchers": [
+                {
+                    "watcher": {
+                        "type": "ticket_guest",
+                        "id": 1
+                    },
+                    "auto": true
+                },
+                {
+                    "watcher": {
+                        "type": "Team",
+                        "id": 1
+                    },
+                    "auto": true
+                },
+                {
+                    "watcher": {
+                        "type": "User",
+                        "id": 4
+                    },
+                    "auto": true
+                },
+                {
+                    "watcher": {
+                        "type": "User",
+                        "id": 3
+                    },
+                    "auto": false
+                }
+            ],
+            "fields": [],
+            "thread": [],
+            "activity": [
+                {
+                    "type": "created",
+                    "visibility": "public",
+                    "system": true,
+                    "actor": null,
+                    "properties": {
+                        "reference": "TCK-2",
+                        "channel": "web"
+                    },
+                    "occurred_at": "2026-01-05T09:05:00+00:00"
+                },
+                {
+                    "type": "assigned",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "to": {
+                            "type": "Team",
+                            "id": 1
+                        }
+                    },
+                    "occurred_at": "2026-01-05T09:20:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": true,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "open",
+                        "from": "new",
+                        "to": "open",
+                        "automation": "assigned"
+                    },
+                    "occurred_at": "2026-01-05T09:20:00+00:00"
+                },
+                {
+                    "type": "assigned",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 4
+                    },
+                    "properties": {
+                        "from": {
+                            "type": "Team",
+                            "id": 1
+                        },
+                        "to": {
+                            "type": "User",
+                            "id": 4
+                        }
+                    },
+                    "occurred_at": "2026-01-05T09:21:00+00:00"
+                },
+                {
+                    "type": "watcher_added",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "watcher": {
+                            "type": "User",
+                            "id": 3
+                        }
+                    },
+                    "occurred_at": "2026-01-05T09:21:00+00:00"
+                },
+                {
+                    "type": "tagged",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "added": [
+                            "login",
+                            "urgent"
+                        ],
+                        "removed": []
+                    },
+                    "occurred_at": "2026-01-05T09:21:00+00:00"
+                },
+                {
+                    "type": "linked",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "link": "blocked_by",
+                        "ticket": "SUP-1"
+                    },
+                    "occurred_at": "2026-01-05T09:21:00+00:00"
+                },
+                {
+                    "type": "priority_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "from": "normal",
+                        "to": "low"
+                    },
+                    "occurred_at": "2026-01-05T09:22:00+00:00"
+                },
+                {
+                    "type": "due_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "from": null,
+                        "to": "2026-01-06T11:00:00+00:00"
+                    },
+                    "occurred_at": "2026-01-05T09:22:00+00:00"
+                },
+                {
+                    "type": "unassigned",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "from": {
+                            "type": "User",
+                            "id": 4
+                        }
+                    },
+                    "occurred_at": "2026-01-05T09:22:00+00:00"
+                }
+            ]
+        },
+        "SUP-1": {
+            "status": "new",
+            "priority": "urgent",
+            "assignee": null,
+            "due_at": "2026-01-05T12:00:00+00:00",
+            "first_responded_at": null,
+            "resolved_at": null,
+            "closed_at": null,
+            "last_activity_at": "2026-01-05T09:25:00+00:00",
+            "merged_into": null,
+            "guest_access_version": 1,
+            "due_soon_notified_at": "2026-01-05T10:00:00+00:00",
+            "overdue_notified_at": "2026-01-05T12:20:00+00:00",
+            "tags": [],
+            "watchers": [
+                {
+                    "watcher": {
+                        "type": "User",
+                        "id": 3
+                    },
+                    "auto": true
+                }
+            ],
+            "fields": [],
+            "thread": [
+                {
+                    "body": "Same as SUP-1.",
+                    "author": {
+                        "type": "User",
+                        "id": 3
+                    },
+                    "status": "approved",
+                    "meta": {
+                        "tickets": {
+                            "internal": false,
+                            "role": "requester",
+                            "channel": "api"
+                        }
+                    }
+                },
+                {
+                    "body": "Ticket SUP-2 was merged into this ticket.",
+                    "author": null,
+                    "status": "approved",
+                    "meta": {
+                        "tickets": {
+                            "internal": true,
+                            "role": "system",
+                            "channel": "api"
+                        }
+                    }
+                }
+            ],
+            "activity": [
+                {
+                    "type": "created",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 3
+                    },
+                    "properties": {
+                        "reference": "SUP-1",
+                        "channel": "api"
+                    },
+                    "occurred_at": "2026-01-05T09:05:00+00:00"
+                },
+                {
+                    "type": "linked",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "link": "blocks",
+                        "ticket": "TCK-2"
+                    },
+                    "occurred_at": "2026-01-05T09:21:00+00:00"
+                },
+                {
+                    "type": "linked",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "link": "relates_to",
+                        "ticket": "SUP-2"
+                    },
+                    "occurred_at": "2026-01-05T09:21:00+00:00"
+                },
+                {
+                    "type": "merged_from",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "from": "SUP-2",
+                        "comments": 1
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                },
+                {
+                    "type": "merged_from",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "from": "SUP-2",
+                        "comments": 1,
+                        "reason": "Duplicate"
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                },
+                {
+                    "type": "due_changed",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "from": null,
+                        "to": "2026-01-05T12:00:00+00:00"
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                },
+                {
+                    "type": "overdue",
+                    "visibility": "public",
+                    "system": true,
+                    "actor": null,
+                    "properties": {
+                        "due_at": "2026-01-05T12:00:00+00:00"
+                    },
+                    "occurred_at": "2026-01-05T12:20:00+00:00"
+                }
+            ]
+        },
+        "SUP-2": {
+            "status": "closed",
+            "priority": "normal",
+            "assignee": null,
+            "due_at": null,
+            "first_responded_at": null,
+            "resolved_at": null,
+            "closed_at": "2026-01-05T09:25:00+00:00",
+            "last_activity_at": "2026-01-05T09:25:00+00:00",
+            "merged_into": "SUP-1",
+            "guest_access_version": 2,
+            "due_soon_notified_at": null,
+            "overdue_notified_at": null,
+            "tags": [],
+            "watchers": [
+                {
+                    "watcher": {
+                        "type": "User",
+                        "id": 3
+                    },
+                    "auto": true
+                }
+            ],
+            "fields": [],
+            "thread": [
+                {
+                    "body": "This ticket was merged into SUP-1.",
+                    "author": null,
+                    "status": "approved",
+                    "meta": {
+                        "tickets": {
+                            "internal": false,
+                            "role": "system",
+                            "channel": "api"
+                        }
+                    }
+                }
+            ],
+            "activity": [
+                {
+                    "type": "created",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 3
+                    },
+                    "properties": {
+                        "reference": "SUP-2",
+                        "channel": "api"
+                    },
+                    "occurred_at": "2026-01-05T09:05:00+00:00"
+                },
+                {
+                    "type": "linked",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "link": "relates_to",
+                        "ticket": "SUP-1"
+                    },
+                    "occurred_at": "2026-01-05T09:21:00+00:00"
+                },
+                {
+                    "type": "replied",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 3
+                    },
+                    "properties": {
+                        "comment": 4,
+                        "role": "requester"
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                },
+                {
+                    "type": "guest_access_revoked",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "version": 2
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                },
+                {
+                    "type": "status_changed",
+                    "visibility": "public",
+                    "system": true,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "transition": "dismiss",
+                        "from": "new",
+                        "to": "closed",
+                        "automation": "merged"
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                },
+                {
+                    "type": "merged",
+                    "visibility": "public",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "into": "SUP-1",
+                        "comments": 1,
+                        "attachments": 0
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                },
+                {
+                    "type": "merged",
+                    "visibility": "internal",
+                    "system": false,
+                    "actor": {
+                        "type": "User",
+                        "id": 2
+                    },
+                    "properties": {
+                        "into": "SUP-1",
+                        "comments": 1,
+                        "reason": "Duplicate",
+                        "attachments": 0
+                    },
+                    "occurred_at": "2026-01-05T09:25:00+00:00"
+                }
+            ]
+        }
+    },
+    "events": [
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "open",
+            "from": "new",
+            "to": "open",
+            "actor": null,
+            "system": true
+        },
+        {
+            "event": "TicketTagged",
+            "ticket": "TCK-1",
+            "tags": [
+                {
+                    "type": "TicketTag",
+                    "id": 2
+                },
+                {
+                    "type": "TicketTag",
+                    "id": 3
+                }
+            ],
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketAssigned",
+            "ticket": "TCK-1",
+            "assignee": {
+                "type": "User",
+                "id": 2
+            },
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketCreated",
+            "ticket": "TCK-1",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketCreated",
+            "ticket": "TCK-2",
+            "actor": null
+        },
+        {
+            "event": "TicketCreated",
+            "ticket": "SUP-1",
+            "actor": {
+                "type": "User",
+                "id": 3
+            }
+        },
+        {
+            "event": "TicketCreated",
+            "ticket": "SUP-2",
+            "actor": {
+                "type": "User",
+                "id": 3
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "start",
+            "from": "open",
+            "to": "in_progress",
+            "actor": {
+                "type": "User",
+                "id": 2
+            },
+            "system": false
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "wait",
+            "from": "in_progress",
+            "to": "pending",
+            "actor": {
+                "type": "User",
+                "id": 2
+            },
+            "system": false
+        },
+        {
+            "event": "TicketFirstResponded",
+            "ticket": "TCK-1",
+            "comment": {
+                "type": "comment",
+                "id": 2
+            },
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketReplied",
+            "ticket": "TCK-1",
+            "comment": {
+                "type": "comment",
+                "id": 2
+            },
+            "role": "agent",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketNoteAdded",
+            "ticket": "TCK-1",
+            "comment": {
+                "type": "comment",
+                "id": 3
+            },
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "resume",
+            "from": "pending",
+            "to": "open",
+            "actor": null,
+            "system": true
+        },
+        {
+            "event": "TicketReplied",
+            "ticket": "TCK-1",
+            "comment": {
+                "type": "comment",
+                "id": 4
+            },
+            "role": "requester",
+            "actor": {
+                "type": "User",
+                "id": 1
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "hold",
+            "from": "open",
+            "to": "on_hold",
+            "actor": {
+                "type": "User",
+                "id": 2
+            },
+            "system": false
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "resume",
+            "from": "on_hold",
+            "to": "open",
+            "actor": {
+                "type": "User",
+                "id": 2
+            },
+            "system": false
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "resolve",
+            "from": "open",
+            "to": "resolved",
+            "actor": {
+                "type": "User",
+                "id": 2
+            },
+            "system": false
+        },
+        {
+            "event": "TicketResolved",
+            "ticket": "TCK-1",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "reopen",
+            "from": "resolved",
+            "to": "open",
+            "actor": {
+                "type": "User",
+                "id": 1
+            },
+            "system": false
+        },
+        {
+            "event": "TicketReopened",
+            "ticket": "TCK-1",
+            "actor": {
+                "type": "User",
+                "id": 1
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "resolve",
+            "from": "open",
+            "to": "resolved",
+            "actor": {
+                "type": "User",
+                "id": 2
+            },
+            "system": false
+        },
+        {
+            "event": "TicketResolved",
+            "ticket": "TCK-1",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-1",
+            "transition": "close",
+            "from": "resolved",
+            "to": "closed",
+            "actor": {
+                "type": "User",
+                "id": 1
+            },
+            "system": false
+        },
+        {
+            "event": "TicketClosed",
+            "ticket": "TCK-1",
+            "actor": {
+                "type": "User",
+                "id": 1
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "TCK-2",
+            "transition": "open",
+            "from": "new",
+            "to": "open",
+            "actor": null,
+            "system": true
+        },
+        {
+            "event": "TicketAssigned",
+            "ticket": "TCK-2",
+            "assignee": {
+                "type": "Team",
+                "id": 1
+            },
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketAssigned",
+            "ticket": "TCK-2",
+            "assignee": {
+                "type": "User",
+                "id": 4
+            },
+            "actor": {
+                "type": "User",
+                "id": 4
+            }
+        },
+        {
+            "event": "TicketWatcherAdded",
+            "ticket": "TCK-2",
+            "watcher": {
+                "type": "User",
+                "id": 3
+            },
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketTagged",
+            "ticket": "TCK-2",
+            "tags": [
+                {
+                    "type": "TicketTag",
+                    "id": 4
+                },
+                {
+                    "type": "TicketTag",
+                    "id": 5
+                }
+            ],
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketLinked",
+            "ticket": "SUP-1",
+            "related": "TCK-2",
+            "type": "blocks",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketLinked",
+            "ticket": "SUP-1",
+            "related": "SUP-2",
+            "type": "relates_to",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketPriorityChanged",
+            "ticket": "TCK-2",
+            "from": "normal",
+            "to": "low",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketDueDateChanged",
+            "ticket": "TCK-2",
+            "from": null,
+            "to": "2026-01-06T11:00:00+00:00",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketUnassigned",
+            "ticket": "TCK-2",
+            "assignee": {
+                "type": "User",
+                "id": 4
+            },
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketReplied",
+            "ticket": "SUP-2",
+            "comment": {
+                "type": "comment",
+                "id": 5
+            },
+            "role": "requester",
+            "actor": {
+                "type": "User",
+                "id": 3
+            }
+        },
+        {
+            "event": "GuestAccessRevoked",
+            "ticket": "SUP-2",
+            "version": 2,
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketStatusChanged",
+            "ticket": "SUP-2",
+            "transition": "dismiss",
+            "from": "new",
+            "to": "closed",
+            "actor": null,
+            "system": true
+        },
+        {
+            "event": "TicketClosed",
+            "ticket": "SUP-2",
+            "actor": null
+        },
+        {
+            "event": "TicketMerged",
+            "source": "SUP-2",
+            "target": "SUP-1",
+            "result": {
+                "source": "SUP-2",
+                "target": "SUP-1",
+                "comments": 1,
+                "attachments": 0
+            },
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketDueDateChanged",
+            "ticket": "SUP-1",
+            "from": null,
+            "to": "2026-01-05T12:00:00+00:00",
+            "actor": {
+                "type": "User",
+                "id": 2
+            }
+        },
+        {
+            "event": "TicketDueSoon",
+            "ticket": "SUP-1",
+            "dueAt": "2026-01-05T12:00:00+00:00"
+        },
+        {
+            "event": "TicketOverdue",
+            "ticket": "SUP-1",
+            "dueAt": "2026-01-05T12:00:00+00:00"
+        }
+    ],
+    "notifications": [
+        {
+            "to": {
+                "type": "User",
+                "id": 3
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "created",
+                "ticket": "SUP-1",
+                "subject": "Invoice wrong"
+            },
+            "mail": {
+                "subject": "[SUP-1] We received your request: Invoice wrong",
+                "greeting": "Hello Cy,",
+                "lines": [
+                    "Thank you — your request “Invoice wrong” has been received as ticket SUP-1.",
+                    "Please mention SUP-1 whenever you contact us about it."
+                ],
+                "action": {
+                    "text": "Open ticket SUP-1",
+                    "url": "https://desk.example.test/tickets/SUP-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 3
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "created",
+                "ticket": "SUP-2",
+                "subject": "Invoice wrong again"
+            },
+            "mail": {
+                "subject": "[SUP-2] We received your request: Invoice wrong again",
+                "greeting": "Hello Cy,",
+                "lines": [
+                    "Thank you — your request “Invoice wrong again” has been received as ticket SUP-2.",
+                    "Please mention SUP-2 whenever you contact us about it."
+                ],
+                "action": {
+                    "text": "Open ticket SUP-2",
+                    "url": "https://desk.example.test/tickets/SUP-2"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 3
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "merged",
+                "ticket": "SUP-2",
+                "subject": "Invoice wrong again",
+                "target": "SUP-1"
+            },
+            "mail": {
+                "subject": "[SUP-2] Merged into SUP-1",
+                "greeting": "Hello Cy,",
+                "lines": [
+                    "Your ticket SUP-2 — “Invoice wrong again” — was merged into ticket SUP-1.",
+                    "The conversation continues on SUP-1."
+                ],
+                "action": {
+                    "text": "Open ticket SUP-1",
+                    "url": "https://desk.example.test/tickets/SUP-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 1
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "created",
+                "ticket": "TCK-1",
+                "subject": "Printer on floor 3 is jammed"
+            },
+            "mail": {
+                "subject": "[TCK-1] We received your request: Printer on floor 3 is jammed",
+                "greeting": "Hello Ada,",
+                "lines": [
+                    "Thank you — your request “Printer on floor 3 is jammed” has been received as ticket TCK-1.",
+                    "Please mention TCK-1 whenever you contact us about it."
+                ],
+                "action": {
+                    "text": "Open ticket TCK-1",
+                    "url": "https://desk.example.test/tickets/TCK-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 1
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "replied",
+                "ticket": "TCK-1",
+                "subject": "Printer on floor 3 is jammed",
+                "comment": 1,
+                "author": "Grace"
+            },
+            "mail": {
+                "subject": "[TCK-1] New reply: Printer on floor 3 is jammed",
+                "greeting": "Hello Ada,",
+                "lines": [
+                    "There is a new reply on your ticket TCK-1 — “Printer on floor 3 is jammed”:",
+                    "A technician is on the way."
+                ],
+                "action": {
+                    "text": "Open ticket TCK-1",
+                    "url": "https://desk.example.test/tickets/TCK-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 2
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "requester_replied",
+                "ticket": "TCK-1",
+                "subject": "Printer on floor 3 is jammed",
+                "comment": 3,
+                "author": "Ada"
+            },
+            "mail": {
+                "subject": "[TCK-1] Requester reply: Printer on floor 3 is jammed",
+                "greeting": "Hello Grace,",
+                "lines": [
+                    "Ada replied on ticket TCK-1 — “Printer on floor 3 is jammed”:",
+                    "Still jammed."
+                ],
+                "action": {
+                    "text": "Open ticket TCK-1",
+                    "url": "https://desk.example.test/tickets/TCK-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 1
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "status_changed",
+                "ticket": "TCK-1",
+                "subject": "Printer on floor 3 is jammed",
+                "change": "resolved",
+                "status": "closed"
+            },
+            "mail": {
+                "subject": "[TCK-1] Resolved: Printer on floor 3 is jammed",
+                "greeting": "Hello Ada,",
+                "lines": [
+                    "Ticket TCK-1 — “Printer on floor 3 is jammed” — was resolved.",
+                    "Its status is now: Closed."
+                ],
+                "action": {
+                    "text": "Open ticket TCK-1",
+                    "url": "https://desk.example.test/tickets/TCK-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 1
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "status_changed",
+                "ticket": "TCK-1",
+                "subject": "Printer on floor 3 is jammed",
+                "change": "resolved",
+                "status": "closed"
+            },
+            "mail": {
+                "subject": "[TCK-1] Resolved: Printer on floor 3 is jammed",
+                "greeting": "Hello Ada,",
+                "lines": [
+                    "Ticket TCK-1 — “Printer on floor 3 is jammed” — was resolved.",
+                    "Its status is now: Closed."
+                ],
+                "action": {
+                    "text": "Open ticket TCK-1",
+                    "url": "https://desk.example.test/tickets/TCK-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 2
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "status_changed",
+                "ticket": "TCK-1",
+                "subject": "Printer on floor 3 is jammed",
+                "change": "reopened",
+                "status": "closed"
+            },
+            "mail": {
+                "subject": "[TCK-1] Reopened: Printer on floor 3 is jammed",
+                "greeting": "Hello Grace,",
+                "lines": [
+                    "Ticket TCK-1 — “Printer on floor 3 is jammed” — was reopened.",
+                    "Its status is now: Closed."
+                ],
+                "action": {
+                    "text": "Open ticket TCK-1",
+                    "url": "https://desk.example.test/tickets/TCK-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "User",
+                "id": 2
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "status_changed",
+                "ticket": "TCK-1",
+                "subject": "Printer on floor 3 is jammed",
+                "change": "closed",
+                "status": "closed"
+            },
+            "mail": {
+                "subject": "[TCK-1] Closed: Printer on floor 3 is jammed",
+                "greeting": "Hello Grace,",
+                "lines": [
+                    "Ticket TCK-1 — “Printer on floor 3 is jammed” — was closed.",
+                    "Its status is now: Closed."
+                ],
+                "action": {
+                    "text": "Open ticket TCK-1",
+                    "url": "https://desk.example.test/tickets/TCK-1"
+                }
+            }
+        },
+        {
+            "to": {
+                "type": "ticket_guest",
+                "id": 1
+            },
+            "channels": [
+                "mail"
+            ],
+            "data": {
+                "type": "created",
+                "ticket": "TCK-2",
+                "subject": "Cannot log in"
+            },
+            "mail": {
+                "subject": "[TCK-2] We received your request: Cannot log in",
+                "greeting": "Hello Gus,",
+                "lines": [
+                    "Thank you — your request “Cannot log in” has been received as ticket TCK-2.",
+                    "Please mention TCK-2 whenever you contact us about it."
+                ],
+                "action": null
+            }
+        }
+    ],
+    "resources": {
+        "agent": {
+            "reference": "TCK-1",
+            "number": 1,
+            "subject": "Printer on floor 3 is jammed",
+            "description": "Paper jam E-102.",
+            "status": {
+                "value": "closed",
+                "label": "Closed",
+                "category": "closed",
+                "color": "gray"
+            },
+            "priority": {
+                "value": "high",
+                "label": "High",
+                "weight": 30,
+                "color": "orange"
+            },
+            "category": {
+                "id": 2,
+                "name": "Printers",
+                "slug": "printers"
+            },
+            "project": null,
+            "requester": {
+                "type": "user",
+                "id": 1,
+                "name": "Ada"
+            },
+            "assignee": {
+                "type": "user",
+                "id": 2,
+                "name": "Grace"
+            },
+            "channel": {
+                "value": "email",
+                "label": "Email",
+                "color": "amber"
+            },
+            "due_at": "2026-01-06T09:00:00+00:00",
+            "resolved_at": "2026-01-05T09:18:00+00:00",
+            "closed_at": "2026-01-05T09:19:00+00:00",
+            "merged_into": null,
+            "messages_count": 3,
+            "created_at": "2026-01-05T09:00:00+00:00",
+            "updated_at": "2026-01-05T09:19:00+00:00",
+            "assigned_at": "2026-01-05T09:00:00+00:00",
+            "first_responded_at": "2026-01-05T09:11:00+00:00",
+            "last_activity_at": "2026-01-05T09:19:00+00:00",
+            "tags": [
+                {
+                    "name": "printer",
+                    "slug": "printer",
+                    "color": null
+                },
+                {
+                    "name": "Floor 3",
+                    "slug": "floor-3",
+                    "color": null
+                }
+            ],
+            "fields": [
+                {
+                    "key": "serial",
+                    "label": "Serial number",
+                    "type": "text",
+                    "value": "SN-12345"
+                },
+                {
+                    "key": "model",
+                    "label": "Model",
+                    "type": "select",
+                    "value": "laserjet"
+                },
+                {
+                    "key": "urgent",
+                    "label": "Urgent",
+                    "type": "boolean",
+                    "value": true
+                },
+                {
+                    "key": "order_no",
+                    "label": "Order No",
+                    "type": "number",
+                    "value": null
+                }
+            ],
+            "attachments": []
+        },
+        "requester": {
+            "reference": "TCK-1",
+            "number": 1,
+            "subject": "Printer on floor 3 is jammed",
+            "description": "Paper jam E-102.",
+            "status": {
+                "value": "closed",
+                "label": "Closed",
+                "category": "closed",
+                "color": "gray"
+            },
+            "priority": {
+                "value": "high",
+                "label": "High",
+                "weight": 30,
+                "color": "orange"
+            },
+            "category": {
+                "id": 2,
+                "name": "Printers",
+                "slug": "printers"
+            },
+            "project": null,
+            "requester": {
+                "type": "user",
+                "name": "Ada"
+            },
+            "assignee": {
+                "type": "user",
+                "name": "Grace"
+            },
+            "channel": {
+                "value": "email",
+                "label": "Email",
+                "color": "amber"
+            },
+            "due_at": "2026-01-06T09:00:00+00:00",
+            "resolved_at": "2026-01-05T09:18:00+00:00",
+            "closed_at": "2026-01-05T09:19:00+00:00",
+            "merged_into": null,
+            "messages_count": 2,
+            "created_at": "2026-01-05T09:00:00+00:00",
+            "updated_at": "2026-01-05T09:19:00+00:00",
+            "fields": [
+                {
+                    "key": "serial",
+                    "label": "Serial number",
+                    "type": "text",
+                    "value": "SN-12345"
+                },
+                {
+                    "key": "model",
+                    "label": "Model",
+                    "type": "select",
+                    "value": "laserjet"
+                },
+                {
+                    "key": "urgent",
+                    "label": "Urgent",
+                    "type": "boolean",
+                    "value": true
+                }
+            ],
+            "attachments": []
+        },
+        "guest_ticket": {
+            "reference": "TCK-2",
+            "number": 2,
+            "subject": "Cannot log in",
+            "description": null,
+            "status": {
+                "value": "open",
+                "label": "Open",
+                "category": "open",
+                "color": "blue"
+            },
+            "priority": {
+                "value": "low",
+                "label": "Low",
+                "weight": 10,
+                "color": "gray"
+            },
+            "category": null,
+            "project": null,
+            "requester": {
+                "type": "guest",
+                "id": 1,
+                "name": "Gus",
+                "guest": {
+                    "name": "Gus",
+                    "email": "gus@example.test",
+                    "phone": null
+                }
+            },
+            "assignee": null,
+            "channel": {
+                "value": "web",
+                "label": "Web",
+                "color": "blue"
+            },
+            "due_at": "2026-01-06T11:00:00+00:00",
+            "resolved_at": null,
+            "closed_at": null,
+            "merged_into": null,
+            "messages_count": 0,
+            "created_at": "2026-01-05T09:05:00+00:00",
+            "updated_at": "2026-01-05T09:22:00+00:00",
+            "assigned_at": null,
+            "first_responded_at": null,
+            "last_activity_at": "2026-01-05T09:20:00+00:00",
+            "tags": [
+                {
+                    "name": "login",
+                    "slug": "login",
+                    "color": null
+                },
+                {
+                    "name": "urgent",
+                    "slug": "urgent",
+                    "color": null
+                }
+            ]
+        },
+        "comments": [
+            {
+                "id": 1,
+                "body": "A technician is on the way.",
+                "role": "agent",
+                "author": {
+                    "type": "user",
+                    "id": 2,
+                    "name": "Grace"
+                },
+                "channel": {
+                    "value": "api",
+                    "label": "API",
+                    "color": "gray"
+                },
+                "internal": false,
+                "status": "approved",
+                "attachments": [],
+                "created_at": "2026-01-05T09:11:00+00:00",
+                "updated_at": "2026-01-05T09:11:00+00:00"
+            },
+            {
+                "id": 2,
+                "body": "Roller worn out, @Cy knows.",
+                "role": "agent",
+                "author": {
+                    "type": "user",
+                    "id": 2,
+                    "name": "Grace"
+                },
+                "channel": {
+                    "value": "api",
+                    "label": "API",
+                    "color": "gray"
+                },
+                "internal": true,
+                "status": "approved",
+                "attachments": [],
+                "created_at": "2026-01-05T09:12:00+00:00",
+                "updated_at": "2026-01-05T09:12:00+00:00"
+            },
+            {
+                "id": 3,
+                "body": "Still jammed.",
+                "role": "requester",
+                "author": {
+                    "type": "user",
+                    "id": 1,
+                    "name": "Ada"
+                },
+                "channel": {
+                    "value": "api",
+                    "label": "API",
+                    "color": "gray"
+                },
+                "internal": false,
+                "status": "approved",
+                "attachments": [],
+                "created_at": "2026-01-05T09:13:00+00:00",
+                "updated_at": "2026-01-05T09:13:00+00:00"
+            }
+        ],
+        "public_activity": [
+            {
+                "id": 5,
+                "type": "created",
+                "label": "Created",
+                "system": true,
+                "actor": null,
+                "properties": {
+                    "reference": "TCK-2",
+                    "channel": "web"
+                },
+                "occurred_at": "2026-01-05T09:05:00+00:00"
+            },
+            {
+                "id": 20,
+                "type": "assigned",
+                "label": "Assigned",
+                "system": false,
+                "actor": {
+                    "type": "user",
+                    "name": "Grace"
+                },
+                "properties": {
+                    "to": {
+                        "type": "team"
+                    }
+                },
+                "occurred_at": "2026-01-05T09:20:00+00:00"
+            },
+            {
+                "id": 21,
+                "type": "status_changed",
+                "label": "Status changed",
+                "system": true,
+                "actor": {
+                    "type": "user",
+                    "name": "Grace"
+                },
+                "properties": {
+                    "transition": "open",
+                    "from": "new",
+                    "to": "open",
+                    "automation": "assigned"
+                },
+                "occurred_at": "2026-01-05T09:20:00+00:00"
+            },
+            {
+                "id": 22,
+                "type": "assigned",
+                "label": "Assigned",
+                "system": false,
+                "actor": {
+                    "type": "user",
+                    "name": "Linus"
+                },
+                "properties": {
+                    "from": {
+                        "type": "team"
+                    },
+                    "to": {
+                        "type": "user"
+                    }
+                },
+                "occurred_at": "2026-01-05T09:21:00+00:00"
+            },
+            {
+                "id": 29,
+                "type": "priority_changed",
+                "label": "Priority changed",
+                "system": false,
+                "actor": {
+                    "type": "user",
+                    "name": "Grace"
+                },
+                "properties": {
+                    "from": "normal",
+                    "to": "low"
+                },
+                "occurred_at": "2026-01-05T09:22:00+00:00"
+            },
+            {
+                "id": 30,
+                "type": "due_changed",
+                "label": "Due date changed",
+                "system": false,
+                "actor": {
+                    "type": "user",
+                    "name": "Grace"
+                },
+                "properties": {
+                    "from": null,
+                    "to": "2026-01-06T11:00:00+00:00"
+                },
+                "occurred_at": "2026-01-05T09:22:00+00:00"
+            },
+            {
+                "id": 31,
+                "type": "unassigned",
+                "label": "Unassigned",
+                "system": false,
+                "actor": {
+                    "type": "user",
+                    "name": "Grace"
+                },
+                "properties": {
+                    "from": {
+                        "type": "user"
+                    }
+                },
+                "occurred_at": "2026-01-05T09:22:00+00:00"
+            }
+        ],
+        "categories": [
+            {
+                "id": 1,
+                "name": "Hardware",
+                "description": null,
+                "slug": "hardware",
+                "parent_id": null,
+                "project": null,
+                "position": 0,
+                "is_active": true,
+                "translations": {
+                    "name": {
+                        "en": "Hardware",
+                        "sk": "Hardvér"
+                    },
+                    "description": []
+                },
+                "defaults": {
+                    "priority": "high",
+                    "assignee": {
+                        "type": "user",
+                        "id": 2,
+                        "name": "Grace"
+                    },
+                    "due_in": "P1D"
+                },
+                "children": [
+                    {
+                        "id": 2,
+                        "name": "Printers",
+                        "description": null,
+                        "slug": "printers",
+                        "parent_id": 1,
+                        "project": null,
+                        "position": 0,
+                        "is_active": true,
+                        "translations": {
+                            "name": {
+                                "en": "Printers"
+                            },
+                            "description": []
+                        },
+                        "defaults": {
+                            "priority": null,
+                            "assignee": null,
+                            "due_in": null
+                        },
+                        "children": []
+                    }
+                ]
+            }
+        ],
+        "fields": [
+            {
+                "id": 1,
+                "key": "serial",
+                "type": "text",
+                "label": "Serial number",
+                "help": null,
+                "options": [],
+                "required": true,
+                "category_id": 1,
+                "project": null,
+                "position": 0
+            },
+            {
+                "id": 2,
+                "key": "model",
+                "type": "select",
+                "label": "Model",
+                "help": null,
+                "options": [
+                    {
+                        "value": "laserjet",
+                        "label": "LaserJet"
+                    },
+                    {
+                        "value": "inkjet",
+                        "label": "Inkjet"
+                    }
+                ],
+                "required": false,
+                "category_id": 1,
+                "project": null,
+                "position": 0
+            },
+            {
+                "id": 3,
+                "key": "urgent",
+                "type": "boolean",
+                "label": "Urgent",
+                "help": null,
+                "options": [],
+                "required": false,
+                "category_id": null,
+                "project": null,
+                "position": 0
+            },
+            {
+                "id": 4,
+                "key": "order_no",
+                "type": "number",
+                "label": "Order No",
+                "help": null,
+                "options": [],
+                "required": false,
+                "category_id": null,
+                "project": null,
+                "position": 0
+            }
+        ]
+    },
+    "index": {
+        "agent:default": [
+            "SUP-2",
+            "SUP-1",
+            "TCK-2",
+            "TCK-1"
+        ],
+        "agent:status": [
+            "SUP-2",
+            "TCK-1"
+        ],
+        "agent:category": [
+            "TCK-1"
+        ],
+        "agent:assignee_none": [
+            "SUP-2",
+            "SUP-1",
+            "TCK-2"
+        ],
+        "agent:assignee_me": [
+            "TCK-1"
+        ],
+        "agent:priority_sort": [
+            "SUP-1",
+            "TCK-1",
+            "SUP-2",
+            "TCK-2"
+        ],
+        "agent:project": [
+            "SUP-2",
+            "SUP-1"
+        ],
+        "agent:project_none": [
+            "TCK-2",
+            "TCK-1"
+        ],
+        "agent:tag": [
+            "TCK-2"
+        ],
+        "agent:search": [
+            "SUP-2",
+            "SUP-1"
+        ],
+        "agent:search_reference": [
+            "SUP-2"
+        ],
+        "agent:merged": [
+            "SUP-2"
+        ],
+        "agent:overdue": [
+            "SUP-1"
+        ],
+        "agent:due_to": [
+            "SUP-1"
+        ],
+        "agent:field": [
+            "TCK-1"
+        ],
+        "agent:field_flag": [
+            "TCK-1"
+        ],
+        "agent:status_category": [
+            "SUP-1",
+            "TCK-2"
+        ],
+        "agent:channel": [
+            "TCK-2"
+        ],
+        "agent:bad_date": "ValidationException: The created_from filter must be a date.",
+        "requester:default": [
+            "TCK-1"
+        ],
+        "requester:cy": [
+            "SUP-1",
+            "TCK-2",
+            "SUP-2"
+        ],
+        "requester:watching": [
+            "TCK-2",
+            "SUP-1",
+            "SUP-2"
+        ],
+        "requester:tag": "UnknownFilter: Requested filter(s) `tag` are not allowed. Allowed filter(s) are `status, status_category, priority, category, category_descendants, assignee, requester, project, watching, overdue, due_from, due_to, created_from, created_to, channel, merged, search, fields.serial, fields.model, fields.urgent`."
+    }
+}
