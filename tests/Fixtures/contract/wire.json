@@ -2186,8 +2186,8 @@
     },
     "index": {
         "agent:default": [
-            "SUP-2",
             "SUP-1",
+            "SUP-2",
             "TCK-2",
             "TCK-1"
         ],
@@ -2199,8 +2199,8 @@
             "TCK-1"
         ],
         "agent:assignee_none": [
-            "SUP-2",
             "SUP-1",
+            "SUP-2",
             "TCK-2"
         ],
         "agent:assignee_me": [
@@ -2213,8 +2213,8 @@
             "TCK-2"
         ],
         "agent:project": [
-            "SUP-2",
-            "SUP-1"
+            "SUP-1",
+            "SUP-2"
         ],
         "agent:project_none": [
             "TCK-2",
@@ -2224,8 +2224,8 @@
             "TCK-2"
         ],
         "agent:search": [
-            "SUP-2",
-            "SUP-1"
+            "SUP-1",
+            "SUP-2"
         ],
         "agent:search_reference": [
             "SUP-2"

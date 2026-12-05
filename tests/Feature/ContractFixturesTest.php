@@ -206,7 +206,8 @@ function ticketsContractIndex(string $query, Model $user): array|string
     $request->setUserResolver(static fn (): Model => $user);
 
     try {
-        return TicketIndexQuery::for($request, Viewer::user($user))->get()->pluck('reference')->all();
+        // Ties break by key, as the API's index does: SQL leaves them unordered otherwise.
+        return TicketIndexQuery::for($request, Viewer::user($user))->orderBy('id')->get()->pluck('reference')->all();
     } catch (Throwable $e) {
         return class_basename($e).': '.$e->getMessage();
     }
