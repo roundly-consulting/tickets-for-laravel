@@ -6,6 +6,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 
 ## Unreleased
 
+## 2.3.0 - 2026-12-16
+
 ### Fixed
 
 - MySQL / MariaDB: every instant is now a `DATETIME` (new migration `0011_store_ticket_instants_as_datetime`; publish and run it). A `TIMESTAMP` ends on 2038-01-19, so a due date past it — set directly or from a category's `default_due_in` — failed to save. PostgreSQL and SQLite are unchanged.
